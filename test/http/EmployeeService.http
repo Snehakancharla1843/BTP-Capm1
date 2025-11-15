@@ -1,0 +1,142 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+
+###  Service Document
+# @name Employee_GET
+GET {{server}}/odata/v4/employee
+Authorization: Basic {{username}}:{{password}}
+
+###Get  Service Metadata Document
+# @name Employee_GET
+GET {{server}}/odata/v4/employee/$metadata
+Authorization: Basic {{username}}:{{password}}
+
+
+### Employee
+# @name Employee_GET
+GET {{server}}/odata/v4/employee/Employee
+Authorization: Basic {{username}}:{{password}}
+
+
+### Employee <50000 and currency usd
+# @name Employee_POST
+POST {{server}}/odata/v4/employee/Employee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+ "nameFirst": "Akshaya",
+  "nameMiddle": "A",
+  "nameLast": "Kancharla",
+  "nameInitials": "JD",
+  "Gender": "M",
+  "Language": "E",
+  "phoneNumber": "+12243740000",
+  "Email": "john.doe@itelo.info",
+  "loginName": "john01",
+  "currency": {
+    "code": "USD"
+  },
+  "salaryAmount": 20000,
+  "accountNumber": "ACCT0001",
+  "bankId": "BANK0001",
+  "bankName": "Bank of America"
+}
+
+
+
+### Employee Salary > 50000 and curency USD
+# @name Employee_POST
+POST {{server}}/odata/v4/employee/Employee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+
+  "nameFirst": "Akshaya",
+  "nameMiddle": "A",
+  "nameLast": "Kancharla",
+  "nameInitials": "JD",
+  "Gender": "M",
+  "Language": "E",
+  "phoneNumber": "+12243740000",
+  "Email": "john.doe@itelo.info",
+  "loginName": "john01",
+  "currency": {
+    "code": "USD"
+  },
+  "salaryAmount": 80000,
+  "accountNumber": "ACCT0001",
+  "bankId": "BANK0001",
+  "bankName": "Bank of America"
+
+}
+### Employee Salary < 50000 and curency EUR
+# @name Employee_POST
+POST {{server}}/odata/v4/employee/Employee
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+
+  "nameFirst": "Akshaya",
+  "nameMiddle": "A",
+  "nameLast": "Kancharla",
+  "nameInitials": "JD",
+  "Gender": "M",
+  "Language": "E",
+  "phoneNumber": "+12243740000",
+  "Email": "john.doe@itelo.info",
+  "loginName": "john01",
+  "currency": {
+    "code": "EUR"
+  },
+  "salaryAmount": 20000,
+  "accountNumber": "ACCT0001",
+  "bankId": "BANK0001",
+  "bankName": "Bank of America"
+
+}
+
+
+### Employee
+# @name Employee_PATCH
+PATCH {{server}}/odata/v4/employee/Employee/
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "nameFirst": "Sally",
+  "nameMiddle": "nameMiddle-25764726",
+  "nameLast": "nameLast-25764726",
+  "nameInitials": "nameInitials-25764726",
+  "Gender": "M",
+  "Language": "6",
+  "phoneNumber": "+12243740000",
+  "Email": "ohn.doe@itelo.info",
+  "loginName": "priya",
+  "currency": {
+    "code": "103"
+  },
+  "salaryAmount": 30000,
+  "accountNumber": "tNumber-25764726",
+  "bankId": "25764726",
+  "bankName": "bankName-25764726"
+}
+
+
+
+### Employee
+# @name Employee_DELETE
+DELETE {{server}}/odata/v4/employee/Employee/02bd2137-0890-1eea-a6c2-bb55c197c7fb
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Currencies
+# @name Currencies_GET
+GET {{server}}/odata/v4/employee/Currencies
+Authorization: Basic {{username}}:{{password}}
